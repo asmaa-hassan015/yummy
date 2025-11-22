@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yummy Bootstrap</title>
+<link rel="stylesheet" href="./css/bootstrap.min.css">
+<link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="bg-black text-white">
+    
+    <nav id="sideNavBox" class="side-nav-menu d-flex position-fixed top-0 bottom-0 z-3">
+      <div class="nav-tab d-flex flex-column justify-content-between p-4 bg-black text-white">
+        <ul class="list-unstyled mt-4">
+          <li class="nav-item py-2 cursor-pointer" onclick="showSearch()">Search</li>
+          <li class="nav-item py-2 cursor-pointer" onclick="filterBy('c')">Categories</li>
+          <li class="nav-item py-2 cursor-pointer" onclick="filterBy('a')">Area</li>
+          <li class="nav-item py-2 cursor-pointer" onclick="filterBy('i')">Ingredients</li>
+          <li class="nav-item py-2 cursor-pointer" onclick="showContact()">Contact Us</li>
+        </ul>
+        <div class="nav-footer">
+          <div class="icons">
+            <a href="#" class="text-white me-2"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="text-white me-2"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="text-white me-2"><i class="fa-solid fa-globe"></i></a>
+          </div>
+          <div class="text-muted mt-2 copy">Copyright Â© 2019 All Rights Reserved.</div>
+        </div>
+      </div>
+
+      <div class="nav-header d-flex flex-column justify-content-between align-items-center py-4 px-2 bg-white text-black">
+        <img src="./images/logo.png" class="logo-img" width="30" />
+        <i class="fa-solid fa-bars fa-2x cursor-pointer" id="toggleBtn"></i>
+        <div class="globe-icon d-flex flex-column gap-2 fs-6">
+          <i class="fa-solid fa-globe"></i>
+          <i class="fa-solid fa-share-nodes"></i>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <div id="searchContainer" class="row py-4 d-none">
+        <div class="col-md-6 mb-3">
+          <input id="searchName" class="form-control bg-transparent text-white border-secondary" placeholder="Search By Name" />
+        </div>
+        <div class="col-md-6 mb-3">
+          <input id="searchLetter" maxlength="1" class="form-control bg-transparent text-white border-secondary" placeholder="Search By First Letter" />
+        </div>
+      </div>
+
+      <div id="rowData" class="row g-4"></div>
+
+      <div id="mealDetails" class="row py-5 text-white d-none position-relative">
+        <i class="fa-solid fa-xmark fa-2x position-absolute top-0 end-0 cursor-pointer text-white" onclick="closeDetails()"></i>
+        <div class="col-md-4">
+          <img id="detailImg" class="w-100 rounded-3 mb-3" src="" alt="" />
+          <h2 id="detailTitle"></h2>
+        </div>
+        <div class="col-md-8">
+          <h2>Instructions</h2>
+          <p id="detailInst"></p>
+          <p><span class="fw-bold">Area : </span><span id="detailArea"></span></p>
+          <p><span class="fw-bold">Category : </span><span id="detailCat"></span></p>
+          <h3>Recipes :</h3>
+          <ul id="detailRecipes" class=" fs-6 list-unstyled d-flex gap-0 flex-wrap"></ul>
+          <h3>Tags :</h3>
+          <ul id="detailTags" class="list-unstyled d-flex gap-2 flex-wrap"></ul>
+          <a id="detailSource" href="#" target="_blank" class="btn btn-success text-white">Source</a>
+          <a id="detailYoutube" href="#" target="_blank" class="btn btn-danger text-white">Youtube</a>
+        </div>
+      </div>
+
+      <div id="contactContainer" class="d-none min-vh-100 d-flex justify-content-center align-items-center">
+        <div class="row w-75 text-center">
+          <div class="col-md-6 mb-3">
+            <input id="nameInput" type="text" class="form-control" placeholder="Enter Your Name" />
+            <div id="nameAlert" class="alert alert-danger d-none mt-1 p-1 fs-6">Special characters and numbers not allowed</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <input id="emailInput" type="email" class="form-control" placeholder="Enter Your Email" />
+            <div id="emailAlert" class="alert alert-danger d-none mt-1 p-1 fs-6">Email not valid</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <input id="phoneInput" type="text" class="form-control" placeholder="Enter Your Phone" />
+            <div id="phoneAlert" class="alert alert-danger d-none mt-1 p-1 fs-6">Enter valid Phone Number</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <input id="ageInput" type="number" class="form-control" placeholder="Enter Your Age" />
+            <div id="ageAlert" class="alert alert-danger d-none mt-1 p-1 fs-6">Enter valid age</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <input id="passInput" type="password" class="form-control" placeholder="Enter Your Password" />
+            <div id="passAlert" class="alert alert-danger d-none mt-1 p-1 fs-6">Enter valid password</div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <input id="repassInput" type="password" class="form-control" placeholder="Repassword" />
+            <div id="repassAlert" class="alert alert-danger d-none mt-1 p-1 fs-6">Enter valid repassword</div>
+          </div>
+          <div class="col-12">
+            <button id="submitBtn" disabled class="btn btn-outline-danger px-4 mt-3">Submit</button>
+          </div>
+        </div>
+      </div>
+    </main>
+<script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+  </body>
+</html>
